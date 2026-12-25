@@ -1,0 +1,217 @@
+# Pages CMS 관리자 화면 설정 (app.pagescms.org 에서 이 저장소를 열면 적용됩니다)
+media:
+  input: files
+  output: /files
+ 
+content:
+  - name: notices
+    label: 공지사항
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    create:
+      label: 새 공지 작성
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 게시일
+        type: date
+        required: true
+      - name: category
+        label: 분류
+        type: select
+        required: true
+        options:
+          values: [개발, 평가, 실증, 일반]
+      - name: due
+        label: 마감일
+        type: date
+        description: 입력하면 D-day가 자동으로 표시됩니다. 없으면 비워 두세요.
+      - name: pinned
+        label: 중요 공지 (목록 맨 위에 고정)
+        type: boolean
+        default: false
+      - name: attachments
+        label: 첨부
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 표시할 이름
+            type: string
+          - name: file
+            label: 파일 올리기
+            type: file
+          - name: link
+            label: 또는 외부 링크 (공유드라이브 등)
+            type: string
+      - name: body
+        label: 본문
+        type: rich-text
+ 
+  - name: resources
+    label: 안내자료
+    type: collection
+    path: _resources
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    create:
+      label: 새 자료 등록
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 자료명
+        type: string
+        required: true
+      - name: date
+        label: 등록일
+        type: date
+        required: true
+      - name: category
+        label: 구분
+        type: select
+        required: true
+        options:
+          values: [전담기관, 주관기관, 양식, 참고]
+      - name: source
+        label: 배포기관
+        type: string
+      - name: target
+        label: 적용 대상
+        type: string
+        default: 전체 참여기관
+      - name: files
+        label: 파일
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 표시할 이름
+            type: string
+          - name: file
+            label: 파일 올리기
+            type: file
+          - name: link
+            label: 또는 외부 링크
+            type: string
+      - name: body
+        label: 자료 설명
+        type: rich-text
+ 
+  - name: schedule
+    label: 다가오는 일정
+    type: file
+    path: _data/schedule.yml
+    list: true
+    fields:
+      - name: title
+        label: 일정명
+        type: string
+      - name: start
+        label: 시작일
+        type: date
+      - name: end
+        label: 종료일 (하루짜리는 시작일과 같게)
+        type: date
+      - name: owner
+        label: 담당
+        type: string
+      - name: milestone
+        label: 주요 마감 (홈 '다가오는 마감'에 표시)
+        type: boolean
+ 
+  - name: phases
+    label: 과제 전체 추진일정
+    type: file
+    path: _data/phases.yml
+    list: true
+    fields:
+      - name: name
+        label: 단계명
+        type: string
+      - name: period
+        label: 표시 기간 (예 2026.05~10)
+        type: string
+      - name: start
+        label: 시작일
+        type: date
+      - name: end
+        label: 종료일
+        type: date
+ 
+  - name: updates
+    label: 컨소시엄 진행사항
+    type: file
+    path: _data/updates.yml
+    list: true
+    fields:
+      - name: date
+        label: 날짜
+        type: date
+      - name: type
+        label: 구분 (정기회의·워크숍·결정사항 등)
+        type: string
+      - name: title
+        label: 내용
+        type: string
+ 
+  - name: consortium
+    label: 참여기관
+    type: file
+    path: _data/consortium.yml
+    list: true
+    fields:
+      - name: name
+        label: 기관명
+        type: string
+      - name: role
+        label: 역할
+        type: select
+        options:
+          values: [주관, 공동]
+ 
+  - name: project
+    label: 과제 기본정보
+    type: file
+    path: _data/project.yml
+    fields:
+      - name: title
+        label: 과제명
+        type: string
+      - name: program
+        label: 사업명
+        type: string
+      - name: period_start
+        label: 과제 시작일
+        type: date
+      - name: period_end
+        label: 과제 종료일
+        type: date
+      - name: stage
+        label: 현재 단계
+        type: string
+      - name: contact_name
+        label: 문의 (이름)
+        type: string
+      - name: contact_email
+        label: 문의 (이메일)
+        type: string
+      - name: lead_org
+        label: 하단 표시 기관명
+        type: string
+ 
