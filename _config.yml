@@ -7,7 +7,7 @@ timezone: Asia/Seoul
 
 # 주소: https://witches-sports.github.io
 # 저장소 이름이 '조직이름.github.io' 이므로 baseurl은 빈칸으로 둡니다.
-baseurl: "https://witches-sports.github.io"
+baseurl: ""
 url: "https://witches-sports.github.io"
 
 markdown: kramdown
