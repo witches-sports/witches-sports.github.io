@@ -1,0 +1,53 @@
+---
+layout: default
+title: 공지사항
+nav: notices
+---
+{% assign normal = site.posts | where_exp: "p", "p.pinned != true" %}
+{% assign pinned = site.posts | where: "pinned", true %}
+{% assign n = normal | size %}
+<main class="wrap board">
+  <div class="crumb"><a href="{{ '/' | relative_url }}">홈</a> › 공지사항</div>
+  <h1>공지사항</h1>
+  <p class="lead">개발 · 평가 · 실증 · 일반 안내를 날짜순으로 확인하세요.</p>
+
+  <div class="tools" data-board>
+    <div class="tabs" role="tablist" aria-label="분류">
+      <button class="on" data-cat="전체">전체</button>
+      <button data-cat="개발">개발</button>
+      <button data-cat="평가">평가</button>
+      <button data-cat="실증">실증</button>
+      <button data-cat="일반">일반</button>
+    </div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6676" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" placeholder="제목 검색" aria-label="공지 검색"></label>
+  </div>
+
+  <div class="card tbl">
+    <table>
+      <thead><tr><th class="c" style="width:64px">번호</th><th style="width:96px">분류</th><th>제목</th><th class="c" style="width:72px">첨부</th><th class="c" style="width:112px">작성일</th></tr></thead>
+      <tbody>
+      {% for p in pinned %}
+        <tr class="pinned" data-cat="{{ p.category }}">
+          <td class="c"><span class="tag pin">중요</span></td>
+          <td><span class="tag">{{ p.category }}</span></td>
+          <td><a href="{{ p.url | relative_url }}">{{ p.title }}</a> {% if p.due %}<span class="dday" data-due="{{ p.due | date: '%Y-%m-%d' }}"></span>{% endif %}</td>
+          <td class="c">{% if p.attachments.size > 0 %}📎{% endif %}</td>
+          <td class="c date">{{ p.date | date: "%Y.%m.%d" }}</td>
+        </tr>
+      {% endfor %}
+      {% for p in normal %}
+        <tr data-cat="{{ p.category }}">
+          <td class="c num">{{ n }}</td>
+          <td><span class="tag">{{ p.category }}</span></td>
+          <td><a href="{{ p.url | relative_url }}">{{ p.title }}</a> {% if p.due %}<span class="dday" data-due="{{ p.due | date: '%Y-%m-%d' }}"></span>{% endif %} <span class="new" data-new="{{ p.date | date: '%Y-%m-%d' }}" hidden>NEW</span></td>
+          <td class="c">{% if p.attachments.size > 0 %}📎{% endif %}</td>
+          <td class="c date">{{ p.date | date: "%Y.%m.%d" }}</td>
+        </tr>
+        {% assign n = n | minus: 1 %}
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="empty" data-empty hidden>조건에 맞는 공지가 없습니다.</div>
+  </div>
+</main>

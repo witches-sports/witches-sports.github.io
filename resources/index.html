@@ -1,0 +1,45 @@
+---
+layout: default
+title: 안내자료
+nav: resources
+---
+{% assign docs = site.resources | sort: "date" | reverse %}
+{% assign n = docs | size %}
+<main class="wrap board">
+  <div class="crumb"><a href="{{ '/' | relative_url }}">홈</a> › 안내자료</div>
+  <h1>안내자료</h1>
+  <p class="lead">전담기관 배포자료, 제출 양식, 컨소시엄 운영자료를 한곳에서 내려받으세요.</p>
+
+  <div class="tools" data-board>
+    <div class="tabs" role="tablist" aria-label="구분">
+      <button class="on" data-cat="전체">전체</button>
+      <button data-cat="전담기관">전담기관</button>
+      <button data-cat="주관기관">주관기관</button>
+      <button data-cat="양식">양식</button>
+      <button data-cat="참고">참고</button>
+    </div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6676" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" placeholder="자료명 검색" aria-label="자료 검색"></label>
+  </div>
+
+  <div class="card tbl">
+    <table>
+      <thead><tr><th class="c" style="width:64px">번호</th><th style="width:100px">구분</th><th>자료명</th><th style="width:120px">배포기관</th><th class="c" style="width:90px">파일</th><th class="c" style="width:112px">등록일</th></tr></thead>
+      <tbody>
+      {% for r in docs %}
+      {% assign f = r.files | first %}
+        <tr data-cat="{{ r.category }}">
+          <td class="c num">{{ n }}</td>
+          <td><span class="tag">{{ r.category }}</span></td>
+          <td><a href="{{ r.url | relative_url }}">{{ r.title }}</a> <span class="new" data-new="{{ r.date | date: '%Y-%m-%d' }}" hidden>NEW</span></td>
+          <td>{{ r.source }}</td>
+          <td class="c">{% if f.file %}{% assign ext = f.file | split: "." | last | downcase %}<span class="ft ft-{{ ext }}">{{ ext | upcase }}</span>{% elsif f.link %}<span class="ft">링크</span>{% endif %}</td>
+          <td class="c date">{{ r.date | date: "%Y.%m.%d" }}</td>
+        </tr>
+        {% assign n = n | minus: 1 %}
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="empty" data-empty hidden>조건에 맞는 자료가 없습니다.</div>
+  </div>
+</main>

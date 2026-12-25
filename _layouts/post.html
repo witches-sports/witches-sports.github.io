@@ -1,0 +1,45 @@
+---
+layout: default
+---
+<main class="wrap narrow detail">
+  <div class="crumb" style="margin-bottom:14px"><a href="{{ '/' | relative_url }}">홈</a> › <a href="{{ '/notices/' | relative_url }}">공지사항</a> › {{ page.category }}</div>
+  <article class="card">
+    <div class="art-h">
+      {% if page.pinned %}<span class="tag pin">중요</span> {% endif %}<span class="tag">{{ page.category }}</span>
+      <h1>{{ page.title }}</h1>
+      <div class="meta"><span>작성 {{ page.author | default: site.data.project.contact_name }}</span><span>게시 {{ page.date | date: "%Y.%m.%d" }}</span></div>
+    </div>
+
+    {% if page.due %}
+    <div class="due">제출 마감 {{ page.due | date: "%Y.%m.%d" }} <span class="pill" data-due="{{ page.due | date: '%Y-%m-%d' }}" data-plain></span></div>
+    {% endif %}
+
+    <div class="body">{{ content }}</div>
+
+    {% if page.attachments.size > 0 %}
+    <div class="files">
+      <div class="h">첨부파일 {{ page.attachments.size }}</div>
+      {% for f in page.attachments %}
+        {% if f.file %}
+          {% assign ext = f.file | split: "." | last | downcase %}
+          <a href="{{ f.file | relative_url }}" download><span class="ft ft-{{ ext }}">{{ ext | upcase }}</span>{{ f.name | default: f.file }}<span class="go">내려받기</span></a>
+        {% elsif f.link %}
+          <a href="{{ f.link }}" target="_blank" rel="noopener"><span class="ft">링크</span>{{ f.name | default: f.link }}<span class="go">열기</span></a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </article>
+
+  {% if page.previous or page.next %}
+  <div class="card pn">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>이전글</small><span style="flex:1">{{ page.previous.title }}</span><span class="date">{{ page.previous.date | date: "%Y.%m.%d" }}</span></a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>다음글</small><span style="flex:1">{{ page.next.title }}</span><span class="date">{{ page.next.date | date: "%Y.%m.%d" }}</span></a>{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="btns">
+    <a class="btn pri" href="{{ '/notices/' | relative_url }}">목록으로</a>
+    <button class="btn" data-copy>링크 복사</button>
+  </div>
+</main>

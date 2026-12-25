@@ -1,0 +1,100 @@
+---
+layout: default
+nav: home
+---
+{% assign P = site.data.project %}
+<section class="hero"><div class="wrap">
+  <p>{{ P.program }} · {{ P.period_start | date: "%Y.%m.%d" }} ~ {{ P.period_end | date: "%Y.%m.%d" }}</p>
+  <h1>{{ P.title }}</h1>
+  <div class="stats">
+    <div class="stat" id="progress" data-start="{{ P.period_start | date: '%Y-%m-%d' }}" data-end="{{ P.period_end | date: '%Y-%m-%d' }}">
+      <div class="k">현재 단계</div><div class="v">{{ P.stage }}</div>
+      <div class="bar"><i></i></div><div class="s">전체 기간 <span class="pct">0</span>% 경과</div>
+    </div>
+    <div class="stat" id="nextDue">
+      <div class="k">다가오는 마감</div><div class="v js-title">예정된 마감 없음</div><div class="big warn js-dday"></div>
+    </div>
+    <div class="stat" id="newCount">
+      <div class="k">새 공지 (최근 7일)</div><div class="big"><span class="js-n">0</span>건</div><div class="s">중요 공지 <span class="js-p">0</span>건 포함</div>
+    </div>
+    <div class="stat">
+      <div class="k">문의</div><div class="v" style="font-size:16px">{{ P.contact_name }}</div>
+      <div style="font-size:13px"><a href="mailto:{{ P.contact_email }}" style="color:#fff">{{ P.contact_email }}</a></div>
+    </div>
+  </div>
+</div></section>
+
+{%- comment -%} 마감 후보: 일정의 주요 시점 + 공지의 마감일 {%- endcomment -%}
+<div hidden>
+  {% for s in site.data.schedule %}{% if s.milestone %}<span class="js-deadline" data-date="{{ s.start | date: '%Y-%m-%d' }}" data-title="{{ s.title | escape }}"></span>{% endif %}{% endfor %}
+  {% for p in site.posts %}{% if p.due %}<span class="js-deadline" data-date="{{ p.due | date: '%Y-%m-%d' }}" data-title="{{ p.title | escape }}"></span>{% endif %}<span class="js-post" data-date="{{ p.date | date: '%Y-%m-%d' }}" data-pinned="{{ p.pinned }}"></span>{% endfor %}
+</div>
+
+<main class="wrap home">
+  <div class="row">
+    <section class="card grow">
+      <div class="card-h"><h2>공지사항</h2><a href="{{ '/notices/' | relative_url }}">전체보기 →</a></div>
+      {% for p in site.posts limit:5 %}
+      <a class="li" href="{{ p.url | relative_url }}">
+        {% if p.pinned %}<span class="tag pin">중요</span>{% endif %}<span class="tag">{{ p.category }}</span>
+        <span class="t">{{ p.title }}</span>
+        {% if p.due %}<span class="dday" data-due="{{ p.due | date: '%Y-%m-%d' }}"></span>{% endif %}
+        <span class="new" data-new="{{ p.date | date: '%Y-%m-%d' }}" hidden>NEW</span>
+        <span class="d">{{ p.date | date: "%m.%d" }}</span>
+      </a>
+      {% else %}<div class="empty">등록된 공지가 없습니다.</div>
+      {% endfor %}
+    </section>
+
+    <section class="card side" id="schedule">
+      <div class="card-h"><h2>다가오는 일정</h2></div>
+      <div data-upcoming="4">
+      {% assign sched = site.data.schedule | sort: "start" %}
+      {% for s in sched %}
+      <div class="up" data-end="{{ s.end | date: '%Y-%m-%d' }}">
+        <div class="cal{% if s.milestone %} hot{% endif %}"><small>{{ s.start | date: "%-m" }}월</small><b>{{ s.start | date: "%-d" }}</b></div>
+        <div><b>{{ s.title }}</b><div class="o">{{ s.owner }} <span class="dday" data-due="{{ s.start | date: '%Y-%m-%d' }}"></span></div></div>
+      </div>
+      {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-h"><h2>과제 전체 추진일정</h2></div>
+    <div class="phases">
+      {% for ph in site.data.phases %}
+      <div class="ph" data-start="{{ ph.start | date: '%Y-%m-%d' }}" data-end="{{ ph.end | date: '%Y-%m-%d' }}">
+        {{ ph.period }}<b>{{ ph.name }}</b><span class="st">예정</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="row">
+    <section class="card half">
+      <div class="card-h"><h2>안내자료</h2><a href="{{ '/resources/' | relative_url }}">전체보기 →</a></div>
+      {% assign docs = site.resources | sort: "date" | reverse %}
+      {% for r in docs limit:4 %}
+      {% assign f = r.files | first %}
+      <a class="li" href="{{ r.url | relative_url }}">
+        <span class="d" style="width:64px">{{ r.category }}</span><span class="t">{{ r.title }}</span>
+        {% if f.file %}{% assign ext = f.file | split: "." | last | downcase %}<span class="ft ft-{{ ext }}">{{ ext | upcase }}</span>{% elsif f.link %}<span class="ft">링크</span>{% endif %}
+      </a>
+      {% else %}<div class="empty">등록된 자료가 없습니다.</div>
+      {% endfor %}
+    </section>
+
+    <section class="card half" id="consortium">
+      <div class="card-h"><h2>컨소시엄 주요 진행사항</h2></div>
+      {% for u in site.data.updates limit:3 %}
+      <div class="upd"><small>{{ u.date | date: "%Y.%m.%d" }} · {{ u.type }}</small><b>{{ u.title }}</b></div>
+      {% endfor %}
+      <div class="orgs">
+        {% for o in site.data.consortium %}
+        <div class="org{% if o.role == '주관' %} lead{% endif %}"><small>{{ o.role }}</small>{{ o.name }}</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.data.project.title }}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="{{ '/' | relative_url }}">{{ site.data.project.title }} <small>과제관리</small></a>
+  <nav class="nav" aria-label="주 메뉴">
+    <a href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} class="on"{% endif %}>홈</a>
+    <a href="{{ '/notices/' | relative_url }}"{% if page.nav == 'notices' or page.layout == 'post' %} class="on"{% endif %}>공지사항</a>
+    <a href="{{ '/resources/' | relative_url }}"{% if page.nav == 'resources' or page.layout == 'resource' %} class="on"{% endif %}>안내자료</a>
+    <a href="{{ '/#schedule' | relative_url }}">추진일정</a>
+    <a href="{{ '/#consortium' | relative_url }}">컨소시엄</a>
+  </nav>
+</div></header>
+
+{{ content }}
+
+<footer><div class="wrap">{{ site.data.project.lead_org }} · 본 페이지는 컨소시엄 참여 연구진 안내용입니다 · 최종 업데이트 {{ site.time | date: "%Y.%m.%d" }}</div></footer>
+<script src="{{ '/assets/site.js' | relative_url }}"></script>
+</body>
+</html>

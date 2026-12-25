@@ -1,0 +1,20 @@
+- title: 연차실적보고서 제출 마감
+  start: 2026-12-19
+  end: 2026-12-19
+  owner: 전체 기관
+  milestone: true
+- title: 1차 현장 실증 (1주차)
+  start: 2027-01-13
+  end: 2027-01-17
+  owner: C·D기관
+  milestone: false
+- title: 1차년도 연차평가 발표
+  start: 2027-01-20
+  end: 2027-01-20
+  owner: 주관기관
+  milestone: true
+- title: 2차년도 연구개발계획서 제출
+  start: 2027-02-27
+  end: 2027-02-27
+  owner: 전체 기관
+  milestone: true

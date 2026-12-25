@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────
+# 사이트 설정 (처음 한 번만 확인)
+# ─────────────────────────────────────────────
+title: 과제관리
+lang: ko
+timezone: Asia/Seoul
+
+# 주소: https://witches-sports.github.io
+# 저장소 이름이 '조직이름.github.io' 이므로 baseurl은 빈칸으로 둡니다.
+baseurl: "https://witches-sports.github.io"
+url: "https://witches-sports.github.io"
+
+markdown: kramdown
+
+# 공지사항(_posts) 주소 형식
+permalink: /notices/:year/:month/:day/:title/
+
+# 안내자료 게시판
+collections:
+  resources:
+    output: true
+    permalink: /resources/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: resources
+    values:
+      layout: resource
+
+exclude:
+  - README.md
