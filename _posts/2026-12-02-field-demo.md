@@ -1,8 +1,11 @@
 ---
-title: 협약변경 심의결과 및 향후일정(26.12월 기준)
+title: 협약변경 심의결과 및 일정, 수정 연구계획서 공유(26.12월 기준)
 date: 2026-12-17
 category: 일반
 pinned: false
+attachments:
+  - name: 수정 연구개발 계획서(26.12월 협약변경 기준)
+    link: https://drive.google.com/drive/folders/1cn1PZZGV7I4mIk0ipljqVtX6ygdt3iJT?usp=drive_link
 ---
 1\. 협약변경 완료(26.12.17)
 
