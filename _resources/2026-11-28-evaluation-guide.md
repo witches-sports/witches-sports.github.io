@@ -1,5 +1,5 @@
 ---
-title: KOCCA 연차보고서 제출 및 성과관리 안내
+title: KOCCA_연차보고서 제출 및 성과관리 안내
 date: 2026-11-28
 category: 전담기관
 source: 전담기관
