@@ -5,8 +5,8 @@ category: 평가
 due: 2026-12-28
 pinned: true
 attachments:
-  - name: 작성 양식 이메일 공유함
-    link: https://drive.google.com/
+  - name: 작성 양식 이메일 공유함(12/18)
+    link: https://drive.google.com/file/d/1WYvH60MOPEXmNPwu1eKcagqqOokT1CLy/view?usp=drive_link
 ---
 컨소시엄 참여기관 연구진께,
 
