@@ -13,3 +13,8 @@
   end: 2027-01-15
   owner: 총괄협의체
   milestone: true
+- title: 내부 검토의견 제출
+  start: 2027-01-11
+  end: 2027-01-11
+  owner: 전담기관
+  milestone: false
